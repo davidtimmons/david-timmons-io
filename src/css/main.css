@@ -85,20 +85,20 @@ details[open] summary {
 /* Firefox tweaks */
 @media screen and (min--moz-device-pixel-ratio:0) {
     /* Add extra space between lists and list markers. */
-    section li::before {
+    .marked-list li::before {
         content: "";
         margin-left: 0.25rem;
     }
 
     /* Align summary with surrounding list elements. */
-    details summary,
-    details[open] summary {
+    .marked-list details summary,
+    .marked-list details[open] summary {
         margin-left: 1px;
     }
 
     /* Adjust triangle marker spacing. */
-    details summary::before,
-    details[open] summary::before {
+    .marked-list details summary::before,
+    .marked-list details[open] summary::before {
         margin-left: 0.1rem;
     }
 }
