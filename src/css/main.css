@@ -5,13 +5,54 @@
  * The components layer is for class-based styles that you want to be able to override with utilities.
  * The utilities layer is for small, single-purpose classes that should always take precedence over any other styles.
  */
-@import "tailwindcss/base";
+@import "tailwindcss" prefix(tw) source("../");
 @import "./custom-base-styles.css";
-
-@import "tailwindcss/components";
-
-@import "tailwindcss/utilities";
 @import "./custom-utilities.css";
+
+@theme {
+    --font-ubuntu-regular: "ubuntu-regular", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-ubuntu-bold: "ubuntu-bold", "ubuntu-regular", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --text-root: 18px;
+    --animate-spin-slow: spin-slow 3s linear;
+    --animate-tune-out: tune-out 3s ease-in;
+
+    @keyframes spin-slow {
+        0% {
+            transform: rotate(0deg);
+        }
+        99% {
+            transform: rotate(360deg);
+            border-color: rgb(232, 121, 249); /* fuchsia */
+        }
+        100% {
+            transform: rotate(360deg);
+            border-color: rgb(103, 232, 249); /* cyan */
+        }
+    }
+
+    @keyframes tune-out {
+        0% {
+            opacity: 100%;
+            visibility: visible;
+        }
+        20% {
+            opacity: 60%;
+        }
+        40% {
+            opacity: 80%;
+        }
+        60% {
+            opacity: 40%;
+        }
+        80% {
+            opacity: 60%;
+        }
+        100% {
+            opacity: 0%;
+            visibility: hidden;
+        }
+    }
+}
 
 
 /* === BROWSER TWEAKS & HACKS === */
@@ -42,7 +83,6 @@ details[open] summary {
 }
 
 /* Firefox tweaks */
-/* autoprefixer: ignore next */
 @media screen and (min--moz-device-pixel-ratio:0) {
     /* Add extra space between lists and list markers. */
     section li::before {

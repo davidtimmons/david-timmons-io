@@ -19,9 +19,9 @@
     "clean": "npm run clean:dev --silent && npm run clean:prod --silent",
     "clean:dev": "rm -rf ./build-dev/** && npm run setup:dev --silent",
     "clean:prod": "rm -rf ./docs/** && npm run setup:prod --silent",
-    "css:dev": "postcss ./src/css/main.css -o ./build-dev/css/main.css --env development",
-    "css:prod": "postcss ./src/css/main.css -o ./docs/css/main.css --env production",
-    "css:watch": "postcss ./src/css/main.css -o ./build-dev/css/main.css --watch",
+    "css:dev": "tailwindcss -i ./src/css/main.css -o ./build-dev/css/main.css",
+    "css:prod": "tailwindcss -i ./src/css/main.css -o ./docs/css/main.css --minify",
+    "css:watch": "tailwindcss -i ./src/css/main.css -o ./build-dev/css/main.css --watch",
     "fonts:dev": "cp ./src/fonts/* ./build-dev/fonts",
     "fonts:prod": "cp ./src/fonts/* ./docs/fonts",
     "img:dev": "cp ./src/img/* ./build-dev/img",
@@ -37,12 +37,8 @@
     "webroot:prod": "cp ./src/*.* ./docs/ && cp CNAME ./docs/"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.5",
-    "browser-sync": "^2.27.9",
-    "cssnano": "^5.1.7",
-    "postcss": "^8.4.12",
-    "postcss-cli": "^9.1.0",
-    "postcss-import": "^14.1.0",
-    "tailwindcss": "^3.0.24"
+    "@tailwindcss/cli": "^4.3.5",
+    "browser-sync": "^3.0.4",
+    "tailwindcss": "^4.3.5"
   }
 }
